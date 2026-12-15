@@ -1070,12 +1070,13 @@
 
     .stg {
       position: relative;
-      height: calc(var(--cw)*1.75);
-      overflow: hidden;
+      height: calc(var(--cw)*1.86 + 56px);
+      overflow: visible;
       touch-action: pan-y;
       outline: none;
       cursor: grab;
-      margin-top: 20px
+      margin-top: 20px;
+      padding-top: 8px
     }
 
     .stg:active {
@@ -1085,7 +1086,7 @@
     .fk {
       position: absolute;
       left: 50%;
-      top: 48px;
+      top: 24px;
       width: var(--cw);
       margin-left: calc(var(--cw)/-2);
       aspect-ratio: 5/7.6;
@@ -2326,7 +2327,7 @@
       var lw = 0, lh = 0, rt; function rs() { var w = innerWidth, hh = innerHeight; if (lw && w === lw && Math.abs(hh - lh) < 160 && matchMedia('(pointer:coarse)').matches) return; lw = w; lh = hh; ren.setSize(w, hh, false); cam.aspect = w / hh; cam.updateProjectionMatrix() }
       addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(rs, 120) }); rs();
       cv.addEventListener('webglcontextlost', function (e) { e.preventDefault() });
-      var sp = 0, col = new THREE.Color(), clock = new THREE.Clock(), root = document.documentElement; var SX = [2.4, 2.8, 0, -2.6, 0], SY = [.2, .4, 0, .2, .6], SZ = [-.5, .5, -1, .4, -1.8], SS = ['#top', '#about', '#work', '#path', '#contact'].map(function (s) { return document.querySelector(s) }), gx = 0, gy = 0, gz = 0, gi = 0, kick = 0; function cl(x) { return Math.max(0, Math.min(1, x)) } var MT = [], SH = 1; function meas() { MT = SS.map(function (s) { return s ? s.offsetTop : 0 }); SH = document.body.scrollHeight; window.__sh = SH } meas(); addEventListener('load', meas); if (window.ResizeObserver) new ResizeObserver(meas).observe(document.body); else addEventListener('resize', meas);
+      var sp = 0, col = new THREE.Color(), clock = new THREE.Clock(), root = document.documentElement; var SX = [2.4, 2.8, 0, -1.8, 0, 0], SY = [.2, .4, 0, .1, 0, 1.8], SZ = [0, .4, -.6, 0, -.4, -10.5], SS = ['#top', '#about', '#work', '#path', '.fan', '#contact'].map(function (s) { return document.querySelector(s) }), gx = 0, gy = 0, gz = 0, gi = 0, kick = 0; function cl(x) { return Math.max(0, Math.min(1, x)) } var MT = [], SH = 1; function meas() { MT = SS.map(function (s) { return s ? s.getBoundingClientRect().top + scrollY : 0 }); SH = document.body.scrollHeight; window.__sh = SH } meas(); addEventListener('load', meas); if (window.ResizeObserver) new ResizeObserver(meas).observe(document.body); else addEventListener('resize', meas);
       function sm(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x) }
       var hv = 0, hT = 0; document.addEventListener('pointerover', function (e) { if (e.pointerType !== 'mouse') { hT = 0; return } hT = e.target.closest && e.target.closest('.pc,.tc,.fk,.tilt,.fc,.card') ? 1 : 0 });
       var lt = 0, fa = 16, pr = ren.getPixelRatio();
@@ -2338,13 +2339,13 @@
         root.style.setProperty('--acc', 'hsl(' + Math.round(hue * 360) + ' 100% ' + (light ? 42 : 70) + '%)'); root.style.setProperty('--acc2', 'hsl(' + Math.round(hue * 360 + 70) % 360 + ' 100% ' + (light ? 46 : 72) + '%)');
         lines.forEach(function (m) { m.color.copy(col) }); l1.color.copy(col); l2.color.setHSL((hue + .35) % 1, 1, .6);
         shards.forEach(function (s) { s.material.emissive.copy(col).multiplyScalar(light ? .14 : .32); s.rotation.x += .003 * s.userData.s; s.rotation.y += .004 * s.userData.s });
-        var asp = cam.aspect || 1, xSpan = cl((asp - .65) / .65), dist = asp < 1.1 ? 14.2 / Math.max(.62, asp) : 14.2;
+        var asp = cam.aspect || 1, xSpan = cl((asp - .65) / .65), dist = asp < 1.1 ? 17.5 / Math.max(.6, asp) : 17.5;
         cam.position.set(cx * 1.1, Math.sin(sp * Math.PI * 2) * 1.1 - cy * .9, dist); cam.lookAt(0, 0, 0);
         var yy = scrollY + innerHeight * .5, i2 = 0; for (var k = 0; k < SS.length; k++) { if (SS[k] && MT[k] <= yy) i2 = k } var j2 = Math.min(i2 + 1, SS.length - 1), a0 = MT[i2], a1 = MT[j2], bl = a1 > a0 ? sm(cl(((yy - a0) / (a1 - a0) - .5) / .5)) : 0; if (i2 !== gi) { gi = i2; kick = 1 } kick *= .95;
         var tx = (SX[i2] + (SX[j2] - SX[i2]) * bl) * xSpan, ty = SY[i2] + (SY[j2] - SY[i2]) * bl, tz = SZ[i2] + (SZ[j2] - SZ[i2]) * bl;
         gx += (tx - gx) * .055; gy += (ty - gy) * .055; gz += (tz - gz) * .055; G.position.set(gx, gy, gz);
-        var ie = cl((t - .6) / 2.4); ie = 1 - Math.pow(1 - ie, 3); var ms = asp < .75 ? Math.max(.76, Math.min(1, asp * 1.2)) : 1;
-        G.scale.setScalar((.15 + .85 * ie + kick * .05) * ms); G.rotation.y = sp * Math.PI * 2 + t * .08 + kick * .18; G.rotation.x = Math.sin(sp * Math.PI) * .25 + cy * .18;
+        var ie = cl((t - .6) / 2.4); ie = 1 - Math.pow(1 - ie, 3); var ms = asp < .75 ? Math.max(.76, Math.min(1, asp * 1.2)) : 1, exitS = (i2 >= 4 ? 1 - (i2 === 4 ? bl * .45 : .45) : 1);
+        G.scale.setScalar((.15 + .85 * ie + kick * .05) * ms * exitS); G.rotation.y = sp * Math.PI * 2 + t * .08 + kick * .18; G.rotation.x = Math.sin(sp * Math.PI) * .25 + cy * .18;
         core.rotation.y = t * .22 + sp * 3.2 + cx * .5; core.rotation.x = Math.sin(t * .35) * .2 + cy * .4; wf.rotation.copy(core.rotation);
         core.scale.setScalar(wf.scale.x = wf.scale.y = wf.scale.z = 1 + .05 * Math.sin(t * 1.4) + hv * .15);
         rings.forEach(function (m, i) { m.rotation.z += .0025 * (i % 2 ? 1 : -1); m.rotation.y += .0018 * (i + 1) });
